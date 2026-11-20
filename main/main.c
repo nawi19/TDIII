@@ -70,8 +70,17 @@ En la terminal:
 #define PID_time        10                        
 
 #define UART_PORT      UART_NUM_1
-#define TXD_PIN        (GPIO_NUM_45)
-#define RXD_PIN        (GPIO_NUM_0)
+
+// Para EGA:    
+    //#define TXD_PIN        (GPIO_NUM_45)
+    //#define RXD_PIN        (GPIO_NUM_0)     
+
+    
+// Para EGB:    
+    #define TXD_PIN        (GPIO_NUM_47)
+    #define RXD_PIN        (GPIO_NUM_48) 
+
+
 #define BUF_SIZE       1024
 #define UART_LINE_BUF_SIZE 64
 

@@ -36,8 +36,8 @@
 
 #define DEVICE_NAME "esp32link"   //aparece como /dev/esp32link 
 #define CLASS_NAME  "td3"         //clase en /sys/class/ 
-#define MAX_LINE    64            //largo maximo de una linea del protocolo 
-#define FIFO_SIZE   256           //bytes del kfifo de recepcion 
+#define MAX_LINE    128		//64            //largo maximo de una linea del protocolo 
+#define FIFO_SIZE   512 	//256           //bytes del kfifo de recepcion 
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("TD3 -- UTN FRA");
