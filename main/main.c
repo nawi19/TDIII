@@ -4,12 +4,13 @@ Boton START:    ON/OFF del PID (con PID apagado, el motor no tiene fuerza).
 Boton STOP:     El motor FRENA en el angulo actual. El angulo deseado=angulo actual
 Boton MODO:     Cambia los perfiles, entre RAMPA y ESCALON
 
-En la terminal:
-    set: angulo de 0 a 360. (enter).
-    get: (enter). Me devuelve el angulo actual del eje.
+En la terminal: (modificadas para EGB)
+    set angulo: angulo de 0 a 360. (enter).
+    get angulo: (enter). Me devuelve el angulo actual del eje.
     exec: ram (enter) o esc (enter). Cambio entre escalon y rampa. 
 
-5/10 13:32
+
+22/10  18:18 
 */
 
 #include <stdio.h>
@@ -66,7 +67,7 @@ En la terminal:
 
 #define MOTOR_MIN_DUTY  80.0f//85
 #define BANDA_ERROR     1.0f
-#define BANDA_ERROR_OBS 15.0f
+#define BANDA_ERROR_OBS 20.0f
 #define PID_time        10                        
 
 #define UART_PORT      UART_NUM_1
@@ -474,7 +475,7 @@ void task_PID (void *pvParameters)  //Tarea que calcula el PID que se debe aplic
 
         pid_data datos_uart;
 
-         esp_err_t err = as5600_get_angle_degrees(as5600_dev, &angulo_actual);    //Lee angulo del encoder
+        esp_err_t err = as5600_get_angle_degrees(as5600_dev, &angulo_actual);    //Lee angulo del encoder
         if (err != ESP_OK) ESP_LOGE(ESP_LOGI_TAG, "Error leyendo AS5600: %s", esp_err_to_name(err)); //Detecta si hay error en la lectura del ángulo
 
         if (xQueueReceive(queue_uart_pid, &datos_uart, 0)==pdTRUE) {    //Si recibe datos por UART
@@ -649,9 +650,9 @@ void lectura_datos_uart(const char *buffer, pid_data *datos) //Lee los distintos
 {
     bool pid_mod=0;
 
-    if (strncmp(buffer,"set ", 4)==0){   //Si empieza con set, se intentó ingresar un angulo
+    if (strncmp(buffer,"set angulo ", 11)==0){   //Si empieza con set, se intentó ingresar un angulo
         char *endptr = NULL;
-        float angulo_recibido = strtof(buffer+4, &endptr);      //Para saltear el set 
+        float angulo_recibido = strtof(buffer+11, &endptr);      //Para saltear el set 
 
         if (endptr==buffer) {                                   //EL VALOR ES INVALIDO
             const char *err = "ERR: dato invalido\r\n";
@@ -665,7 +666,7 @@ void lectura_datos_uart(const char *buffer, pid_data *datos) //Lee los distintos
             datos->angulo_deseado_pid=angulo_recibido;          //Actualizo los datos del angulo deseado 
             datos->perfil_pid=-1;
         } 
-    }else if (strncmp(buffer,"get",3)==0){                      //Si se usa get, quiero conocer el angulo actual
+    }else if (strncmp(buffer,"get angulo",10)==0){                      //Si se usa get, quiero conocer el angulo actual
         char out[64];
         snprintf(out, sizeof(out), "Angulo actual: %.2f\r\n", angulo_actual);
         uart_write_bytes(UART_PORT, out, strlen(out));
