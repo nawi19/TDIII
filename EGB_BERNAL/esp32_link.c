@@ -1,4 +1,7 @@
 /*
+ *      29/11/2026
+ *
+ *
  * esp32_link.c -- Driver de kernel para hablar con el ESP32 por UART.
  *
  * Arquitectura (de abajo hacia arriba):
@@ -11,7 +14,7 @@
  * El Device Tree overlay declara un nodo "td3,esp32-link" colgado de la UART;
  * cuando el kernel lo encuentra, llama a esp32_probe() de este modulo.
  * Desde usuario se usa:
- *   - write()  : manda texto crudo al ESP32 (ej: "exec rock")
+ *   - write()  : manda texto crudo al ESP32 
  *   - read()   : bloquea hasta que el ESP32 manda una linea
  *   - ioctl()  : ESP32_SET / ESP32_GET para fijar y consultar variables
  */

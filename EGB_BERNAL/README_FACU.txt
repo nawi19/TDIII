@@ -58,10 +58,7 @@ gcc: fatal error: input file ‘PID_CTL’ is the same as output file
 compilation terminated.
 make: *** [Makefile:27: ctl] Error 1
 
-
-
 Hago:
-
 
 	sed -i 's/[ \t]*$//' Makefile     //BORRA espacios al final de todas las líneas.
 
@@ -79,13 +76,6 @@ Hago:
 
 	sudo rmmod esp32_link
 	sudo insmod build/esp32_link.ko
-
-
-
-
-
-
-
 
 
 Verificar nodo:
@@ -141,3 +131,5 @@ GPIO4-TXD3 RPI4	(pin 7)		-	RX del ESP32-S3
 
 GPIO5-RXD3 RPI4 (pin 29)	-	TX del ESP32-S3
 
+
+30/11/2026
